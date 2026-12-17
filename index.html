@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sallymeals.com</title>
+<style>html,body{margin:0;background:#fff}</style>
+<script id="maria-links" type="application/json">{"hearty-italian-sausage-tortellini-soup":"https://sallymeals.com/hearty-italian-sausage-tortellini-soup/","creamy-white-beans-with-parmesan-and-lemon":"https://sallymeals.com/creamy-white-beans-with-parmesan-and-lemon/","easy-honey-garlic-chicken-bowls":"https://sallymeals.com/easy-honey-garlic-chicken-bowls/","simple-rotisserie-chicken-and-rice-casserole":"https://sallymeals.com/simple-rotisserie-chicken-and-rice-casserole/","juicy-marry-me-shrimp-pasta":"https://sallymeals.com/juicy-marry-me-shrimp-pasta/"}</script>
+<script>
+(function () {
+  var links = JSON.parse(document.getElementById("maria-links").textContent);
+  var parts = location.search.replace(/^\?/, "").split("&");
+  var slug = "";
+  try { slug = decodeURIComponent(parts.shift() || ""); } catch (e) {}
+  slug = slug.toLowerCase().replace(/\/+$/, "");
+  var to = links[slug];
+  if (!to) { document.title = "Page not found"; document.addEventListener("DOMContentLoaded", function () { document.body.textContent = "Page not found."; }); return; }
+  var extra = parts.filter(Boolean).join("&");
+  if (extra) {
+    var h = to.indexOf("#"), hash = h < 0 ? "" : to.slice(h), u = h < 0 ? to : to.slice(0, h);
+    to = u + (u.indexOf("?") < 0 ? "?" : "&") + extra + hash;
+  }
+  location.replace(to);
+})();
+</script>
+</head>
+<body>
+</body>
+</html>
